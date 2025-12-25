@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рок-Площадка - Панель управления</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-guitar"></i> Рок-Площадка</h1>
+            <p class="subtitle">Система управления концертной площадкой</p>
+        </header>
+        
+        <div class="welcome-section">
+            <h2>Добро пожаловать!</h2>
+            <p>Управляйте концертами, покупайте билеты и следите за мероприятиями</p>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-music"></i>
+                    <h3>Концерты</h3>
+                    <p>Просмотр и бронирование мероприятий</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-ticket-alt"></i>
+                    <h3>Билеты</h3>
+                    <p>Покупка и управление билетами</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Аналитика</h3>
+                    <p>Статистика и отчёты для администраторов</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Сообщество</h3>
+                    <p>Регистрация и личные кабинеты</p>
+                </div>
+            </div>
+            
+            <div class="auth-buttons">
+                <a href="{{ url_for('login') }}" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Войти
+                </a>
+                <a href="{{ url_for('register') }}" class="btn btn-secondary">
+                    <i class="fas fa-user-plus"></i> Регистрация
+                </a>
+            </div>
+            
+            <div class="demo-credentials">
+                <p><strong>Тестовые доступы:</strong></p>
+                <p>Администратор: <code>admin</code> / <code>admin123</code></p>
+                <p>Пользователь: <code>user1</code> / <code>user123</code></p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Система управления площадкой рок-концертов &copy; 2024</p>
+            <p class="tech">Flask | SQLite | Python | HTML/CSS</p>
+        </footer>
+    </div>
+</body>
+</html>

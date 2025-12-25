@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="simple-dashboard">
+        <header>
+            <h1><i class="fas fa-user"></i> Личный кабинет</h1>
+            <div>
+                <span style="color: white; margin-right: 20px;">
+                    <i class="fas fa-user"></i> {{ username }}
+                </span>
+                <a href="/logout" class="logout-btn">Выйти</a>
+            </div>
+        </header>
+        
+        <div class="dashboard-content">
+            <h2>Добро пожаловать, {{ username }}!</h2>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <div class="actions">
+                <a href="/concerts" class="action-btn">
+                    <i class="fas fa-calendar-alt"></i> Все концерты
+                </a>
+                <a href="/my_tickets" class="action-btn">
+                    <i class="fas fa-ticket-alt"></i> Мои билеты
+                </a>
+                <a href="/profile" class="action-btn">
+                    <i class="fas fa-user-cog"></i> Мой профиль
+                </a>
+            </div>
+            
+            <div class="info-box">
+                <h3><i class="fas fa-chart-pie"></i> Моя статистика</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <i class="fas fa-music"></i>
+                        <div>
+                            <h4>{{ total_concerts }}</h4>
+                            <p>Доступно концертов</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-play-circle"></i>
+                        <div>
+                            <h4>{{ active_concerts }}</h4>
+                            <p>Активные сейчас</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-ticket-alt"></i>
+                        <div>
+                            <h4>{{ my_tickets_count }}</h4>
+                            <p>Мои билеты</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h3><i class="fas fa-calendar-alt"></i> Ближайшие концерты</h3>
+                {% if upcoming %}
+                    <div class="concert-cards">
+                        {% for concert in upcoming %}
+                        <div class="concert-card">
+                            <div class="concert-header">
+                                <h4>{{ concert['name'] }}</h4>
+                                <span class="concert-date">{{ concert['date'] }}</span>
+                            </div>
+                            <div class="concert-details">
+                                <p><i class="fas fa-user"></i> {{ concert['artist'] }}</p>
+                                <p><i class="fas fa-map-marker-alt"></i> {{ concert['venue'] }}</p>
+                                <p><i class="fas fa-chair"></i> {{ concert['tickets_sold'] }}/{{ concert['capacity'] }} мест</p>
+                            </div>
+                            <div class="concert-actions">
+                                <form action="/buy_ticket/{{ concert['id'] }}" method="POST">
+                                    <button type="submit" class="btn btn-small">
+                                        <i class="fas fa-shopping-cart"></i> Купить билет
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>Нет предстоящих концертов</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

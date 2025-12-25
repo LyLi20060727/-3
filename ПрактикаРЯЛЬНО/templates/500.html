@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ошибка 500 - Внутренняя ошибка сервера</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-card">
+            <div class="error-icon">
+                <i class="fas fa-server"></i>
+            </div>
+            
+            <h1>500</h1>
+            <h2>Внутренняя ошибка сервера</h2>
+            
+            <p class="error-message">
+                Произошла внутренняя ошибка сервера. Мы уже работаем над её устранением.
+            </p>
+            
+            <div class="error-actions">
+                <a href="/" class="btn btn-primary">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <a href="javascript:location.reload()" class="btn btn-secondary">
+                    <i class="fas fa-redo"></i> Обновить страницу
+                </a>
+            </div>
+            
+            <div class="error-tips">
+                <h3><i class="fas fa-lightbulb"></i> Что можно сделать:</h3>
+                <ul>
+                    <li>Попробуйте обновить страницу</li>
+                    <li>Вернитесь на главную страницу</li>
+                    <li>Подождите несколько минут и попробуйте снова</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

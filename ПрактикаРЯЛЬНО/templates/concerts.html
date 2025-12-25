@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Концерты</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="simple-dashboard">
+        <header>
+            <h1><i class="fas fa-music"></i> Управление концертами</h1>
+            <div>
+                <a href="/dashboard" class="logout-btn">Назад</a>
+                <a href="/logout" class="logout-btn">Выйти</a>
+            </div>
+        </header>
+        
+        <div class="dashboard-content">
+            <h2>Список концертов</h2>
+            
+            <a href="/concerts/add" class="action-btn" style="margin-bottom: 20px;">
+                <i class="fas fa-plus"></i> Добавить новый концерт
+            </a>
+            
+            <table class="simple-table">
+                <thead>
+                    <tr>
+                        <th>Название</th>
+                        <th>Исполнитель</th>
+                        <th>Дата</th>
+                        <th>Место</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for concert in concerts %}
+                    <tr>
+                        <td>{{ concert[1] }}</td>
+                        <td>{{ concert[2] }}</td>
+                        <td>{{ concert[3] }}</td>
+                        <td>{{ concert[4] }}</td>
+                        <td>{{ concert[7] }}</td>
+                        <td>
+                            <a href="/concerts/{{ concert[0] }}/edit" class="btn-small">✏️</a>
+                            <form action="/concerts/{{ concert[0] }}/delete" method="POST" style="display: inline;">
+                                <button type="submit" class="btn-small btn-danger">🗑️</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

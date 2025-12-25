@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="simple-dashboard">
+        <header>
+            <h1><i class="fas fa-crown"></i> Панель АДМИНИСТРАТОРА</h1>
+            <div>
+                <span style="color: white; margin-right: 20px;">
+                    <i class="fas fa-user"></i> {{ username }}
+                </span>
+                <a href="/logout" class="logout-btn">Выйти</a>
+            </div>
+        </header>
+        
+        <div class="dashboard-content">
+            <h2>Административные функции</h2>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <div class="actions">
+                <a href="/concerts" class="action-btn">
+                    <i class="fas fa-music"></i> Управление концертами
+                </a>
+                <a href="/profile" class="action-btn">
+                    <i class="fas fa-cog"></i> Настройки системы
+                </a>
+                <a href="#analytics" class="action-btn">
+                    <i class="fas fa-chart-bar"></i> Аналитика
+                </a>
+            </div>
+            
+            <div class="info-box">
+                <h3><i class="fas fa-chart-pie"></i> Статистика системы</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <i class="fas fa-music"></i>
+                        <div>
+                            <h4>{{ total_concerts }}</h4>
+                            <p>Всего концертов</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-play-circle"></i>
+                        <div>
+                            <h4>{{ active_concerts }}</h4>
+                            <p>Активные концерты</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-ticket-alt"></i>
+                        <div>
+                            <h4>{{ total_tickets }}</h4>
+                            <p>Продано билетов</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h4>{{ total_users }}</h4>
+                            <p>Пользователей</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h3><i class="fas fa-calendar-alt"></i> Ближайшие концерты</h3>
+                {% if upcoming %}
+                    <table class="simple-table">
+                        <thead>
+                            <tr>
+                                <th>Название</th>
+                                <th>Дата</th>
+                                <th>Место</th>
+                                <th>Билеты</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for concert in upcoming %}
+                            <tr>
+                                <td>{{ concert['name'] }}</td>
+                                <td>{{ concert['date'] }}</td>
+                                <td>{{ concert['venue'] }}</td>
+                                <td>{{ concert['tickets_sold'] }}/{{ concert['capacity'] }}</td>
+                                <td>
+                                    <span class="badge {% if concert['status'] == 'active' %}badge-success{% else %}badge-info{% endif %}">
+                                        {{ concert['status'] }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p>Нет предстоящих концертов</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

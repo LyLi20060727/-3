@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="simple-dashboard">
+        <header>
+            <h1><i class="fas fa-guitar"></i> Панель администратора</h1>
+            <a href="/logout" class="logout-btn">Выйти</a>
+        </header>
+        
+        <div class="dashboard-content">
+            <h2>Управление концертами</h2>
+            
+            <div class="actions">
+                <a href="/concerts" class="action-btn">
+                    <i class="fas fa-list"></i> Список концертов
+                </a>
+                <a href="/concerts/add" class="action-btn">
+                    <i class="fas fa-plus"></i> Добавить концерт
+                </a>
+            </div>
+            
+            <div class="info-box">
+                <h3>Статистика:</h3>
+                <p>Всего концертов: {{ total_concerts }}</p>
+                <p>Активные концерты: {{ active_concerts }}</p>
+                <p>Продано билетов: {{ total_tickets }}</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Панель управления площадкой рок-концертов &copy; 2024</p>
+        </footer>
+    </div>
+</body>
+</html>
